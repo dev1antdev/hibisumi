@@ -47,7 +47,7 @@ After changing a dependency in `build.gradle.kts`, run `./gradlew dependencies -
 | Question | Place |
 |---|---|
 | What the product does, its tasks, their order and status | Jira project HS |
-| Decisions and their reasons | `docs/adr`, one file each. Add the next number for a new one |
+| Decisions and their reasons | Jira, the DEC tasks in epic HS-1. Done means agreed |
 | Look, wording, motion and controls | `docs/design-book.html`, open it in a browser |
 | Colours, sizes and timings in code | `frontend/src/tokens.css` |
 | Server settings | `src/main/resources/application.yaml` |
@@ -110,7 +110,7 @@ Do not write comments that repeat the code, say what a class or function does, o
 
 ## Tasks
 
-Plans, tasks and their status live only in Jira, project HS. Do not add task lists, plans or progress notes to the repository.
+Plans, tasks, decisions and their status live only in Jira, project HS. Do not add them or progress notes to the repository. Write the answer to a question from DEC in its task, and add a DEC task for a new decision.
 
 Tasks have codes such as `PLN.05`. The code is in the Jira summary:
 

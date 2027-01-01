@@ -1,5 +1,0 @@
-# ADR 03 · Modules and paid access
-
-Separate installed packages, administrator policy, plan entitlements, space permissions and user visibility preferences. Hiding an item only changes navigation. Disabling a module for a space suspends ordinary reads, writes, jobs, search projections and integrations there. Preserve records and provide an authorized export path. Re-enabling restores data and rebuilds projections without replaying external notifications. Block disablement if a required dependency is active and explain why. Optional links degrade gracefully.
-
-Each module declares a stable ID, version, capabilities, dependencies, migrations, navigation contributions, optional day summaries, export handler and cleanup behaviour. Keep the community build operable without billing infrastructure. Start with packages selected at build or startup and runtime switches for installed features. Defer third-party executable plugins. Check authorization at the server even when routes are hidden. Plan expiry should preserve read/export access to previously entered data under the existing space permissions.
