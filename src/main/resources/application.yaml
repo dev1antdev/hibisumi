@@ -5,8 +5,19 @@ spring:
     password: local-only
     # Report a missing database after 5 seconds instead of 30.
     hikari.connection-timeout: 5000
+  session:
+    timeout: 30d # without use
+    jdbc:
+      table-name: identity_session
+      initialize-schema: never
   # Each module keeps its migrations in db/migration/<module>.
   modulith.runtime.flyway-enabled: true
+
+server:
+  # The cookie outlives the session, so the server alone decides when a session ends.
+  servlet.session.cookie: { max-age: 400d, same-site: lax }
+  # Behind an HTTPS proxy on the same network the cookie is marked as secure.
+  forward-headers-strategy: native
 
 # The health check fails when the folder for uploaded files is missing or full.
 management.health.diskspace.path: ${FILES_PATH:.}

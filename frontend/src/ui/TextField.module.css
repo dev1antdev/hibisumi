@@ -1,0 +1,20 @@
+.field { display: grid; gap: var(--space-2); }
+.field label { font-weight: 500; }
+
+.field input {
+  width: 100%;
+  min-height: var(--target);
+  box-sizing: border-box;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: inherit;
+  font: 400 var(--text-ui) var(--ui);
+}
+
+.field input[aria-invalid] { border-color: var(--danger); }
+
+.hint, .error { margin: 0; font-size: var(--text-meta); }
+.hint { color: var(--muted); }
+.error { color: var(--danger); }

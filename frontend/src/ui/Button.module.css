@@ -1,0 +1,30 @@
+.button {
+  min-height: var(--target);
+  max-width: 100%;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: inherit;
+  font: 500 var(--text-ui) var(--ui);
+  cursor: pointer;
+  transition: transform var(--fast) var(--ease);
+}
+
+.button:enabled:active { transform: scale(var(--press)); }
+
+.primary {
+  border-color: transparent;
+  background: var(--action);
+  color: var(--paper);
+}
+
+.button:disabled { opacity: .5; cursor: default; }
+.button[aria-disabled='true'] { cursor: progress; }
+.button[aria-disabled='true']:active { transform: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .button:enabled:hover { background: var(--wash); }
+  .primary:enabled:hover { background: color-mix(in oklab, var(--action) 85%, var(--ink)); }
+  .primary[aria-disabled='true']:hover { background: var(--action); }
+}

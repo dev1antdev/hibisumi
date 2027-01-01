@@ -4,7 +4,7 @@ A private planner and journal that people host themselves. One Spring Boot proce
 
 The product has no name yet. `hibisumi` is the repository name and "Planner" is a placeholder on the page. Keep both out of package names and module IDs.
 
-**State:** the foundation runs and CI checks it. There are no modules yet. These foundation tasks wait for the first code that needs them: FND.08, FND.09, FND.10, FND.11 and FND.17. The dark run of FND.16 waits for the theme switch (UI.09).
+**State:** the foundation runs, CI checks it, and the first person can create an account and sign in. Invitations and spaces come next. Foundation tasks that wait for the first code that needs them: the event envelope of FND.08, then FND.09, FND.10 and FND.17. The dark run of FND.16 waits for the theme switch (UI.09).
 
 ## Run it
 
@@ -35,9 +35,8 @@ export JAVA_HOME="$(brew --prefix openjdk)/libexec/openjdk.jdk/Contents/Home"
 ./gradlew build               # compiles, tests on a real PostgreSQL, checks modules and tables (needs Docker)
 cd frontend && npm run build  # type check and build
 
-docker compose up --build --wait               # browser tests need the running app
 cd frontend && npx playwright install chromium # once
-npm run test:browser
+npm run test:browser         # starts its own app with an empty database and removes it afterwards
 ```
 
 CI runs all of this on every pull request.
@@ -66,7 +65,7 @@ Create a package when work on its module starts, not before. Update the last col
 
 | Module | Package | Owns | Backlog | Jira | State |
 |---|---|---|---|---|---|
-| Identity | `app.identity` | Accounts, sign-in, sessions | IDN | HS-4 | Not started |
+| Identity | `app.identity` | Accounts, sign-in, sessions | IDN | HS-4 | IDN.01, IDN.02, IDN.03 and IDN.06 done |
 | Spaces | `app.spaces` | Personal and shared spaces, members, roles | SPC | HS-5 | Not started |
 | Module registry | `app.registry` | Installed modules, switches, access, day summaries | REG | HS-7 | Not started |
 | Planner | `app.planner` | Week, day, tasks, contexts | PLN | HS-9 | Not started |
@@ -103,11 +102,19 @@ Work outside a single module: decisions (DEC, HS-1), foundation (FND, HS-3), des
 3. Create `app.<module>` with a `package-info.java` that says what the module owns.
 4. Add its migrations and tests, then update the table above.
 
+### API
+
+- Everything under `/api/` needs a signed-in person unless `SecurityConfig` names it as open.
+- `Principal.getName()` is the account ID. Read the name and the role from the database, because they can change during a session.
+- The status says what went wrong. For wrong input, `fields` maps each field to the text to show next to it. Put that text in the validation annotation. See `ApiErrors`.
+- Take the time from the `Clock` bean, so a test can set it. PostgreSQL creates IDs with `uuidv7()`.
+
 ## Frontend
 
 - Follow `docs/design-book.html`. Text on the page is British English.
 - Take every colour, size and timing from `tokens.css`. The design book has its own copy of these values, so change both together.
 - Styles go in CSS Modules next to the component. Load server data with TanStack Query.
+- Shared controls are in `frontend/src/ui`. Call the server through `api()` in `frontend/src/api.ts`, which adds the protection token and reads errors.
 - API addresses start with `/api/`. Every other address opens the frontend.
 
 ## Tasks
