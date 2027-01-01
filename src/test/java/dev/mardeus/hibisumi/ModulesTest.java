@@ -1,4 +1,4 @@
-package app;
+package dev.mardeus.hibisumi;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.modulith.core.ApplicationModules;
