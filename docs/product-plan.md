@@ -22,29 +22,14 @@ Confirm brand, package namespace, licenses, exact tariff boundaries, hosting cos
 
 ## 2. Boundaries and decisions
 
-### ADR 01 · One deployment
+Each decision has its own file in `docs/adr`.
 
-One Spring Boot process and PostgreSQL instance. Give each module its own Java package, migrations, tables and public API. Separate Gradle projects where that improves build isolation. Keep domain types internal. Use synchronous facades for commands that must complete in one transaction. Use durable events for secondary effects such as summaries, with a unique event ID and idempotent handlers. Keep files on a mounted volume behind a storage interface. Back up files and database together.
-
-Check ApplicationModules.of(Application.class).verify() in CI. Reject cycles, internal imports and direct queries against another module's tables. Use Testcontainers for PostgreSQL, JUnit for domain tests and Playwright for workflow checks. A small shared kernel holds IDs, clock abstractions and event envelopes. Each module owns its own validation rules. Cross-module activity summaries are projections that can be rebuilt and filtered by the current permissions.
-
-### ADR 02 · Spaces
-
-Identity owns users and sessions. Spaces owns memberships, invitations and roles. Create a private personal space at signup. A family is a shared space template. One person can belong to multiple shared spaces. Start with owner, editor and viewer. Require explicit access to sensitive shared modules such as Finance. A family owner has no application-level access to another person's personal space. A self-host administrator with database access is a separate trust boundary.
-
-Scope each record and file by space, with an author, version and timestamps. Resolve membership on the server for every operation including search, exports and downloads. Scope unique keys and references by space. Clear cached queries on switching or leaving a space. Personal is the default capture destination. Moving private content into a shared space requires explicit confirmation. Block removal of the final owner until ownership is transferred. Revoke active access on membership removal. Do not promise recall of previous exports.
-
-### ADR 03 · Modules and paid access
-
-Separate installed packages, administrator policy, plan entitlements, space permissions and user visibility preferences. Hiding an item only changes navigation. Disabling a module for a space suspends ordinary reads, writes, jobs, search projections and integrations there. Preserve records and provide an authorized export path. Re-enabling restores data and rebuilds projections without replaying external notifications. Block disablement if a required dependency is active and explain why. Optional links degrade gracefully.
-
-Each module declares a stable ID, version, capabilities, dependencies, migrations, navigation contributions, optional day summaries, export handler and cleanup behaviour. Keep the community build operable without billing infrastructure. Start with packages selected at build or startup and runtime switches for installed features. Defer third-party executable plugins. Check authorization at the server even when routes are hidden. Plan expiry should preserve read/export access to previously entered data under the existing space permissions.
-
-### ADR 04 · Time, files and PWA
-
-Use local dates for birthdays and day entries. Store timed events as instants plus the original IANA zone and recurrence rules in wall time. Split durations at local midnight for daily reports. Test Europe/Warsaw clock changes and ambiguous times. Use a single logical session ID across days. Unknown start times count towards totals only.
-
-Installable shell with manifest, icons, explicit update prompt and offline state. Initially cache versioned public assets only. Keep journal, financial responses, attachments and auth endpoints out of shared caches. When offline, show unsaved state, retain the current draft in the open page and allow explicit retry. No offline write queue in release one. Later evaluate per-user offline storage and conflict resolution. Store journal blocks in versioned JSON with migrations, stable attachment references and text export.
+- [ADR 01 · One deployment](adr/01-one-deployment.md)
+- [ADR 02 · Spaces](adr/02-spaces.md)
+- [ADR 03 · Modules and paid access](adr/03-modules-and-paid-access.md)
+- [ADR 04 · Time, files and PWA](adr/04-time-files-and-pwa.md)
+- [ADR 05 · Signing in](adr/05-signing-in.md)
+- [ADR 06 · Creating accounts](adr/06-creating-accounts.md)
 
 ## 3. Delivery sequence
 
