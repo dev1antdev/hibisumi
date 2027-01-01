@@ -1,4 +1,4 @@
-package app;
+package dev.mardeus.hibisumi;
 
 import java.time.Clock;
 import org.springframework.boot.SpringApplication;

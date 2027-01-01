@@ -1,4 +1,4 @@
-package app;
+package dev.mardeus.hibisumi;
 
 import java.util.LinkedHashMap;
 import org.springframework.http.HttpHeaders;

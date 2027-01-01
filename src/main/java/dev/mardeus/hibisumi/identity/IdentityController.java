@@ -1,6 +1,6 @@
-package app.identity;
+package dev.mardeus.hibisumi.identity;
 
-import app.identity.Accounts.Account;
+import dev.mardeus.hibisumi.identity.Accounts.Account;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

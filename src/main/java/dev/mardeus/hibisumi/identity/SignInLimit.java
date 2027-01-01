@@ -1,4 +1,4 @@
-package app.identity;
+package dev.mardeus.hibisumi.identity;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

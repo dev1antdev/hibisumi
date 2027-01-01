@@ -1,4 +1,4 @@
-package app;
+package dev.mardeus.hibisumi;
 
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
