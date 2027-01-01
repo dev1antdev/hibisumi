@@ -11,10 +11,6 @@ import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/**
- * Tables are named {@code <module>_<name>}. That makes a query on another module's table visible in the text
- * of the code and of the migrations.
- */
 class TableOwnershipTest {
 
     private static final String JAVA = "src/main/java/app";
@@ -73,7 +69,6 @@ class TableOwnershipTest {
         }
     }
 
-    /** Every file below {@code root/<module>}. */
     private static List<ModuleFile> files(Path root) throws IOException {
         if (!Files.isDirectory(root)) return List.of();
         try (var paths = Files.walk(root)) {

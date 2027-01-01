@@ -4,8 +4,6 @@ A private planner and journal that people host themselves. One Spring Boot proce
 
 The product has no name yet. `hibisumi` is the repository name and "Planner" is a placeholder on the page. Keep both out of package names and module IDs.
 
-**State:** the foundation runs and CI checks it. There are no modules yet. These foundation tasks wait for the first code that needs them: FND.08, FND.09, FND.10, FND.11 and FND.17. The dark run of FND.16 waits for the theme switch (UI.09).
-
 ## Run it
 
 ```sh
@@ -48,9 +46,8 @@ After changing a dependency in `build.gradle.kts`, run `./gradlew dependencies -
 
 | Question | Place |
 |---|---|
-| What the product does and why | `docs/product-plan.md` |
+| What the product does, its tasks, their order and status | Jira project HS |
 | Decisions and their reasons | `docs/adr`, one file each. Add the next number for a new one |
-| Tasks, their order and when each is done | `docs/backlog.md`, the same tasks are in Jira project HS |
 | Look, wording, motion and controls | `docs/design-book.html`, open it in a browser |
 | Colours, sizes and timings in code | `frontend/src/tokens.css` |
 | Server settings | `src/main/resources/application.yaml` |
@@ -58,32 +55,30 @@ After changing a dependency in `build.gradle.kts`, run `./gradlew dependencies -
 | Database migrations | `src/main/resources/db/migration/<module>` |
 | Frontend code | `frontend/src` |
 
-`docs/backlog.csv` was imported into Jira once. Importing it again would duplicate every task.
-
 ## Modules
 
-Create a package when work on its module starts, not before. Update the last column in the same change.
+Create a package when work on its module starts, not before.
 
-| Module | Package | Owns | Backlog | Jira | State |
-|---|---|---|---|---|---|
-| Identity | `app.identity` | Accounts, sign-in, sessions | IDN | HS-4 | Not started |
-| Spaces | `app.spaces` | Personal and shared spaces, members, roles | SPC | HS-5 | Not started |
-| Module registry | `app.registry` | Installed modules, switches, access, day summaries | REG | HS-7 | Not started |
-| Planner | `app.planner` | Week, day, tasks, contexts | PLN | HS-9 | Not started |
-| Calendar | `app.calendar` | Events, repeats, birthdays, holidays | CAL | HS-10 | Not started |
-| Files | `app.files` | Uploads and downloads | FIL | HS-11 | Not started |
-| Journal | `app.journal` | Entries, photos, revisions | JRN | HS-12 | Not started |
-| Search | `app.search` | One search across modules | SRC | HS-13 | Not started |
-| Export | `app.export` | Export archive | EXP | HS-14 | Not started |
-| Family Space | `app.family` | Family template, shopping lists | FAM | HS-15 | Not started |
-| Habits | `app.habits` | Habits, targets, results | HAB | HS-16 | Not started |
-| Fitness | `app.fitness` | Activities, weight, mood, sleep | FIT | HS-17 | Not started |
-| Trackers | `app.trackers` | Trackers that people define | TRK | HS-18 | Not started |
-| Games | `app.games` | Library, sessions, sharing | GAM | HS-19 | Not started |
-| Finance | `app.finance` | Accounts, ledger, budgets, reports | FIN | HS-20 | Not started |
-| Reviews | `app.reviews` | Goals, collections, recaps | REV | HS-21 | Not started |
-| Messaging | `app.messaging` | Telegram and Slack | MSG | HS-23 | Not started |
-| Investments | `app.investments` | Portfolios, property, net worth | INV | HS-24 | Not started |
+| Module | Package | Owns | Task codes | Jira epic |
+|---|---|---|---|---|
+| Identity | `app.identity` | Accounts, sign-in, sessions | IDN | HS-4 |
+| Spaces | `app.spaces` | Personal and shared spaces, members, roles | SPC | HS-5 |
+| Module registry | `app.registry` | Installed modules, switches, access, day summaries | REG | HS-7 |
+| Planner | `app.planner` | Week, day, tasks, contexts | PLN | HS-9 |
+| Calendar | `app.calendar` | Events, repeats, birthdays, holidays | CAL | HS-10 |
+| Files | `app.files` | Uploads and downloads | FIL | HS-11 |
+| Journal | `app.journal` | Entries, photos, revisions | JRN | HS-12 |
+| Search | `app.search` | One search across modules | SRC | HS-13 |
+| Export | `app.export` | Export archive | EXP | HS-14 |
+| Family Space | `app.family` | Family template, shopping lists | FAM | HS-15 |
+| Habits | `app.habits` | Habits, targets, results | HAB | HS-16 |
+| Fitness | `app.fitness` | Activities, weight, mood, sleep | FIT | HS-17 |
+| Trackers | `app.trackers` | Trackers that people define | TRK | HS-18 |
+| Games | `app.games` | Library, sessions, sharing | GAM | HS-19 |
+| Finance | `app.finance` | Accounts, ledger, budgets, reports | FIN | HS-20 |
+| Reviews | `app.reviews` | Goals, collections, recaps | REV | HS-21 |
+| Messaging | `app.messaging` | Telegram and Slack | MSG | HS-23 |
+| Investments | `app.investments` | Portfolios, property, net worth | INV | HS-24 |
 
 Work outside a single module: decisions (DEC, HS-1), foundation (FND, HS-3), design system (UI, HS-6), installable app (PWA, HS-8), paid packages and cloud (COM, HS-22).
 
@@ -98,10 +93,9 @@ Work outside a single module: decisions (DEC, HS-1), foundation (FND, HS-3), des
 
 ### Start a module
 
-1. Read its section in `docs/backlog.md` and the plan sections named there.
+1. Read its epic in Jira and the tasks inside.
 2. Modules with screens start with a design review task. Do that first.
-3. Create `app.<module>` with a `package-info.java` that says what the module owns.
-4. Add its migrations and tests, then update the table above.
+3. Create `app.<module>` with its migrations and tests.
 
 ## Frontend
 
@@ -110,7 +104,13 @@ Work outside a single module: decisions (DEC, HS-1), foundation (FND, HS-3), des
 - Styles go in CSS Modules next to the component. Load server data with TanStack Query.
 - API addresses start with `/api/`. Every other address opens the frontend.
 
+## Code comments
+
+Do not write comments that repeat the code, say what a class or function does, or mark a placeholder. Use a clear name instead. Write a comment only for a reason that the code cannot show and that someone would otherwise break.
+
 ## Tasks
+
+Plans, tasks and their status live only in Jira, project HS. Do not add task lists, plans or progress notes to the repository.
 
 Tasks have codes such as `PLN.05`. The code is in the Jira summary:
 
@@ -118,6 +118,6 @@ Tasks have codes such as `PLN.05`. The code is in the Jira summary:
 acli jira workitem search --jql 'project = HS AND summary ~ "PLN.05"' --fields key,summary,status
 ```
 
-Take tasks in milestone order and finish the ones listed under "After" first. "Done for every task" at the top of the backlog applies to all of them. Questions that only the owner can answer are in DEC. Ask instead of choosing.
+Take tasks in milestone order (labels `m01` to `m16`) and finish the ones listed under "After" first. "Done for every task" in the description of each epic applies to all of its tasks. Questions that only the owner can answer are in DEC. Ask instead of choosing.
 
 Work on a branch and open a pull request. The owner reviews and merges it.

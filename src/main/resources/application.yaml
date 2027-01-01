@@ -3,10 +3,7 @@ spring:
     url: jdbc:postgresql://localhost:5432/planner
     username: planner
     password: local-only
-    # Report a missing database after 5 seconds instead of 30.
     hikari.connection-timeout: 5000
-  # Each module keeps its migrations in db/migration/<module>.
   modulith.runtime.flyway-enabled: true
 
-# The health check fails when the folder for uploaded files is missing or full.
 management.health.diskspace.path: ${FILES_PATH:.}

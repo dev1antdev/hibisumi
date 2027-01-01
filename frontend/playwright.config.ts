@@ -1,6 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
 
-/** Runs against the app from `docker compose up --build --wait`. */
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
