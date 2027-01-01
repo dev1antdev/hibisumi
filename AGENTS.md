@@ -4,7 +4,7 @@ A private planner and journal that people host themselves. One Spring Boot proce
 
 The product has no name yet. `hibisumi` is the repository name and "Planner" is a placeholder on the page. Keep both out of package names and module IDs.
 
-**State:** the foundation runs (FND.01 to FND.07). There are no modules yet.
+**State:** the foundation runs and CI checks it. There are no modules yet. These foundation tasks wait for the first code that needs them: FND.08, FND.09, FND.10, FND.11 and FND.17. The dark run of FND.16 waits for the theme switch (UI.09).
 
 ## Run it
 
@@ -32,9 +32,15 @@ export JAVA_HOME="$(brew --prefix openjdk)/libexec/openjdk.jdk/Contents/Home"
 ## Check it
 
 ```sh
-./gradlew build               # compiles, tests on a real PostgreSQL, checks module boundaries (needs Docker)
+./gradlew build               # compiles, tests on a real PostgreSQL, checks modules and tables (needs Docker)
 cd frontend && npm run build  # type check and build
+
+docker compose up --build --wait               # browser tests need the running app
+cd frontend && npx playwright install chromium # once
+npm run test:browser
 ```
+
+CI runs all of this on every pull request.
 
 After changing a dependency in `build.gradle.kts`, run `./gradlew dependencies --write-locks`.
 
@@ -43,7 +49,7 @@ After changing a dependency in `build.gradle.kts`, run `./gradlew dependencies -
 | Question | Place |
 |---|---|
 | What the product does and why | `docs/product-plan.md` |
-| Architecture decisions | `docs/product-plan.md`, section 2 (ADR 01 to 04) |
+| Decisions and their reasons | `docs/adr`, one file each. Add the next number for a new one |
 | Tasks, their order and when each is done | `docs/backlog.md`, the same tasks are in Jira project HS |
 | Look, wording, motion and controls | `docs/design-book.html`, open it in a browser |
 | Colours, sizes and timings in code | `frontend/src/tokens.css` |
@@ -84,7 +90,7 @@ Work outside a single module: decisions (DEC, HS-1), foundation (FND, HS-3), des
 ### Rules for a module
 
 - Other modules may use only the classes directly in `app.<module>`. Everything in its subpackages is internal. `ModulesTest` fails when this is broken.
-- A module reads and writes only its own tables. Nothing checks this yet (FND.14), so check it yourself.
+- A module reads and writes only its own tables and names them `<module>_<name>`. Foreign keys to another module are not allowed either. `TableOwnershipTest` checks the code and the migrations.
 - Migrations are `V1__what_it_does.sql`, `V2__…` inside the module's folder. Each module counts from 1. Never edit a migration that has been merged.
 - Use a direct call when both changes must succeed together. Use an event for side effects.
 - Every record belongs to a space and has an author, a version and timestamps. Check membership on the server for every request, including search, export and downloads.

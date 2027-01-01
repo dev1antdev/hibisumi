@@ -2,6 +2,7 @@
 build/
 node_modules/
 frontend/dist/
+frontend/test-results/
 .env
 .idea/
 .DS_Store
