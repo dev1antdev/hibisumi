@@ -1,4 +1,4 @@
-package app;
+package dev.mardeus.hibisumi;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

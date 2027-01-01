@@ -1,4 +1,4 @@
-package app;
+package dev.mardeus.hibisumi;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -13,7 +13,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 class TableOwnershipTest {
 
-    private static final String JAVA = "src/main/java/app";
+    private static final String JAVA = "src/main/java/dev/mardeus/hibisumi";
     private static final String MIGRATIONS = "src/main/resources/db/migration";
     private static final Pattern CREATE_TABLE =
             Pattern.compile("create\\s+table\\s+(?:if\\s+not\\s+exists\\s+)?\"?(\\w+)", Pattern.CASE_INSENSITIVE);

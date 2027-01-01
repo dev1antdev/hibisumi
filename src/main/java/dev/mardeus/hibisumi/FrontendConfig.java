@@ -1,4 +1,4 @@
-package app;
+package dev.mardeus.hibisumi;
 
 import java.io.IOException;
 import java.util.List;
