@@ -4,6 +4,8 @@ A private planner and journal that people host themselves. One Spring Boot proce
 
 The product has no name yet. `hibisumi` is the repository name and "Planner" is a placeholder on the page. Keep both out of package names and module IDs.
 
+The code is under AGPL-3.0, see `LICENSE`. Every dependency needs a license that is compatible with it. Ask the owner before code from anyone else is merged: paid modules need a contributor agreement first.
+
 ## Run it
 
 ```sh
