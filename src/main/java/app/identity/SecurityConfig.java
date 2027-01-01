@@ -31,7 +31,7 @@ class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/session", "/actuator/health").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/session", "/api/accounts").permitAll()
                         .requestMatchers("/api/**", "/actuator/**").authenticated()
-                        .anyRequest().permitAll()) // the page itself
+                        .anyRequest().permitAll())
                 .csrf(CsrfConfigurer::spa)
                 .formLogin(login -> login
                         .loginPage("/")
@@ -51,7 +51,6 @@ class SecurityConfig {
                 .build();
     }
 
-    /** The stored hash starts with the name of the method, so a stronger one can be added later. */
     @Bean
     PasswordEncoder passwords() {
         var method = "pbkdf2-sha256-600k";

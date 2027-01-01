@@ -3,7 +3,6 @@ import styles from './Button.module.css'
 
 type Props = ComponentProps<'button'> & {
   primary?: boolean
-  /** Work is in progress. The button keeps the focus and ignores clicks. */
   busy?: boolean
 }
 

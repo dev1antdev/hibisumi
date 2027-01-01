@@ -143,7 +143,6 @@ class SignInTest {
         return response.headers().allValues("Set-Cookie").stream().filter(value -> value.startsWith("SESSION=")).findFirst().orElseThrow();
     }
 
-    /** Keeps cookies and sends the protection token back, as the frontend does. */
     private class Browser {
 
         private final CookieManager cookies = new CookieManager();

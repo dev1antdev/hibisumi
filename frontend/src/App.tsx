@@ -6,7 +6,6 @@ import { SignIn } from './SignIn'
 import { sessionQuery } from './session'
 import { Button } from './ui/Button'
 
-/** Shows the page only to a signed-in person. The address stays, so signing in opens the page they asked for. */
 export function App() {
   const { data: session, isError } = useQuery(sessionQuery)
   if (!session) {
@@ -22,7 +21,6 @@ export function App() {
   return session.account ? <Outlet /> : <SignIn first={session.firstAccount} />
 }
 
-/** Placeholder until the week screen (PLN.03). */
 export function Home() {
   const { data: session } = useQuery(sessionQuery)
   const signOut = useMutation({

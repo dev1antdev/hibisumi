@@ -15,10 +15,6 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-/**
- * Slows down guessing. After the fifth wrong password for a name from one address, the next attempt has to wait
- * 5 seconds, then 10, 20, 40 and from there a minute. Signing in clears the count.
- */
 class SignInLimit extends OncePerRequestFilter {
 
     private static final int FREE_ATTEMPTS = 5;
@@ -61,8 +57,8 @@ class SignInLimit extends OncePerRequestFilter {
         }
     }
 
-    /** Counts the attempt before the password is checked, so many requests at once cannot slip past the limit. */
     private Duration register(String key) {
+        // Counted before the password is checked. Otherwise many requests at once would slip past the limit.
         var now = clock.instant();
         synchronized (attempts) {
             var last = attempts.getOrDefault(key, new Attempts(0, now));

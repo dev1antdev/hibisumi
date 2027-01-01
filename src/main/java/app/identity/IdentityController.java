@@ -16,13 +16,10 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
-/** Signing in (POST /api/session) and out (DELETE /api/session) are set up in {@link SecurityConfig}. */
 @RestController
 @RequestMapping("/api")
 class IdentityController {
 
-    /** @param account the signed-in account, or null
-     *  @param firstAccount true while the server has no accounts */
     record Session(Account account, boolean firstAccount) {}
 
     record NewAccount(

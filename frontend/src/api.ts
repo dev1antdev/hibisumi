@@ -1,4 +1,3 @@
-/** A refused request. The status says what went wrong, `fields` holds the text for each wrong field. */
 export class ApiError extends Error {
   constructor(
     readonly status: number,
@@ -11,7 +10,6 @@ export class ApiError extends Error {
 
 export async function api<T>(method: string, path: string, body?: object): Promise<T> {
   const headers: Record<string, string> = {}
-  // The server compares this header with the cookie, so another site cannot send requests for the person.
   const token = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]+)/)?.[1]
   if (token) headers['X-XSRF-TOKEN'] = decodeURIComponent(token)
   const isForm = body instanceof URLSearchParams

@@ -6,7 +6,6 @@ import { sessionQuery } from './session'
 import { Button } from './ui/Button'
 import { TextField } from './ui/TextField'
 
-/** @param first the server has no accounts yet, so this creates the administrator */
 export function SignIn({ first }: { first: boolean }) {
   const form = useRef<HTMLFormElement>(null)
   const queries = useQueryClient()

@@ -1,6 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
 
-/** `npm run test:browser` starts a separate app with an empty database on this port. */
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,

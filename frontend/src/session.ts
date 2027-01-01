@@ -3,7 +3,6 @@ import { api } from './api'
 
 export type Session = {
   account: { id: string; name: string; administrator: boolean } | null
-  /** True while the server has no accounts. */
   firstAccount: boolean
 }
 

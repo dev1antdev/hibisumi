@@ -12,7 +12,6 @@ public class Application {
         SpringApplication.run(Application.class, args);
     }
 
-    /** Ask this clock for the time, so a test can set it. */
     @Bean
     Clock clock() {
         return Clock.systemUTC();

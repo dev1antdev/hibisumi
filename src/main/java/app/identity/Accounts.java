@@ -35,7 +35,6 @@ class Accounts implements UserDetailsService {
                 .param(id).query(Account.class).optional();
     }
 
-    /** Creates the administrator of a new server. Returns nothing when the server already has an account. */
     Optional<Account> createFirst(String name, String password) {
         if (!none()) return Optional.empty();
         var hash = passwords.encode(password);
@@ -50,7 +49,6 @@ class Accounts implements UserDetailsService {
         });
     }
 
-    /** The session remembers only the account ID, so a changed name or role applies to the next request. */
     @Override
     public UserDetails loadUserByUsername(String name) {
         return jdbc.sql("select id, password_hash from identity_account where lower(name) = lower(?)")
