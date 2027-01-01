@@ -1,5 +1,0 @@
-# ADR 02 · Spaces
-
-Identity owns users and sessions. Spaces owns memberships, invitations and roles. Create a private personal space at signup. A family is a shared space template. One person can belong to multiple shared spaces. Start with owner, editor and viewer. Require explicit access to sensitive shared modules such as Finance. A family owner has no application-level access to another person's personal space. A self-host administrator with database access is a separate trust boundary.
-
-Scope each record and file by space, with an author, version and timestamps. Resolve membership on the server for every operation including search, exports and downloads. Scope unique keys and references by space. Clear cached queries on switching or leaving a space. Personal is the default capture destination. Moving private content into a shared space requires explicit confirmation. Block removal of the final owner until ownership is transferred. Revoke active access on membership removal. Do not promise recall of previous exports.
