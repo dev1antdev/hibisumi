@@ -1,7 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import styles from './Page.module.css'
 
-/** Placeholder until the week screen (PLN.03). Shows that the page, the server and the database work together. */
 export function Home() {
   const health = useQuery({
     queryKey: ['health'],

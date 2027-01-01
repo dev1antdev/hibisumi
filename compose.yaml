@@ -12,7 +12,6 @@ services:
 
   db:
     image: postgres:18
-    # Open to this computer only, for running the app outside Docker.
     ports: ["127.0.0.1:${DB_PORT:-5432}:5432"]
     environment:
       POSTGRES_DB: planner
