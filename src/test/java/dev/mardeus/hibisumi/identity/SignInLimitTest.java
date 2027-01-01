@@ -1,4 +1,4 @@
-package app.identity;
+package dev.mardeus.hibisumi.identity;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

@@ -1,9 +1,9 @@
-package app.identity;
+package dev.mardeus.hibisumi.identity;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.assertj.core.api.Assertions.assertThat;
 
-import app.TestDatabase;
+import dev.mardeus.hibisumi.TestDatabase;
 import java.net.CookieManager;
 import java.net.HttpCookie;
 import java.net.URI;

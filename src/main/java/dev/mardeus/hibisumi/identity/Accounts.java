@@ -1,4 +1,4 @@
-package app.identity;
+package dev.mardeus.hibisumi.identity;
 
 import java.util.Optional;
 import java.util.UUID;
