@@ -30,9 +30,15 @@ export JAVA_HOME="$(brew --prefix openjdk)/libexec/openjdk.jdk/Contents/Home"
 ## Check it
 
 ```sh
-./gradlew build               # compiles, tests on a real PostgreSQL, checks module boundaries (needs Docker)
+./gradlew build               # compiles, tests on a real PostgreSQL, checks modules and tables (needs Docker)
 cd frontend && npm run build  # type check and build
+
+docker compose up --build --wait               # browser tests need the running app
+cd frontend && npx playwright install chromium # once
+npm run test:browser
 ```
+
+CI runs all of this on every pull request.
 
 After changing a dependency in `build.gradle.kts`, run `./gradlew dependencies --write-locks`.
 
@@ -41,6 +47,7 @@ After changing a dependency in `build.gradle.kts`, run `./gradlew dependencies -
 | Question | Place |
 |---|---|
 | What the product does, its tasks, their order and status | Jira project HS |
+| Decisions and their reasons | Jira, the DEC tasks in epic HS-1. Done means agreed |
 | Look, wording, motion and controls | `docs/design-book.html`, open it in a browser |
 | Colours, sizes and timings in code | `frontend/src/tokens.css` |
 | Server settings | `src/main/resources/application.yaml` |
@@ -79,7 +86,7 @@ Work outside a single module: decisions (DEC, HS-1), foundation (FND, HS-3), des
 
 - Other modules may use only the classes directly in the module's package. Everything in its subpackages is internal. `ModulesTest` fails when this is broken.
 - A module with real rules, such as Finance, Calendar, Planner or Spaces, has layers as subpackages: `web`, `application`, `domain` and `infrastructure`. `domain` holds the rules and uses neither Spring, SQL nor another layer. The first such module adds an ArchUnit test for this. A small module, such as Identity, stays flat.
-- A module reads and writes only its own tables. Nothing checks this yet (FND.14), so check it yourself.
+- A module reads and writes only its own tables and names them `<module>_<name>`. Foreign keys to another module are not allowed either. `TableOwnershipTest` checks the code and the migrations.
 - Migrations are `V1__what_it_does.sql`, `V2__…` inside the module's folder. Each module counts from 1. Never edit a migration that has been merged.
 - Use a direct call when both changes must succeed together. Use an event for side effects.
 - Every record belongs to a space and has an author, a version and timestamps. Check membership on the server for every request, including search, export and downloads.
@@ -104,7 +111,7 @@ Do not write comments that repeat the code, say what a class or function does, o
 
 ## Tasks
 
-Plans, tasks and their status live only in Jira, project HS. Do not add task lists, plans or progress notes to the repository.
+Plans, tasks, decisions and their status live only in Jira, project HS. Do not add them or progress notes to the repository. Write the answer to a question from DEC in its task, and add a DEC task for a new decision.
 
 Tasks have codes such as `PLN.05`. The code is in the Jira summary:
 

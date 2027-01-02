@@ -3,6 +3,7 @@ spring:
     url: jdbc:postgresql://localhost:5432/planner
     username: planner
     password: local-only
+    hikari.connection-timeout: 5000
   modulith.runtime.flyway-enabled: true
 
 management.health.diskspace.path: ${FILES_PATH:.}
