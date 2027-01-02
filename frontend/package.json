@@ -6,7 +6,7 @@
     "dev": "vite",
     "check": "tsc",
     "build": "tsc && vite build",
-    "test:browser": "playwright test"
+    "test:browser": "sh e2e/run.sh"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.109.0",

@@ -7,20 +7,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
-import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
+import org.springframework.context.annotation.Import;
 import org.springframework.test.web.servlet.client.RestTestClient;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
-import org.testcontainers.postgresql.PostgreSQLContainer;
 
-@Testcontainers
+@Import(TestDatabase.class)
 @AutoConfigureRestTestClient
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 class ApplicationTest {
-
-    @Container
-    @ServiceConnection
-    static final PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:18");
 
     @Autowired
     RestTestClient client;
@@ -43,8 +36,9 @@ class ApplicationTest {
 
     @Test
     void unknownApiAndAssetAddressesAreNotPages() {
-        for (var address : new String[] {"/api/unknown", "/actuator/unknown", "/assets/unknown.js"}) {
-            client.get().uri(address).exchange().expectStatus().isNotFound();
+        client.get().uri("/assets/unknown.js").exchange().expectStatus().isNotFound();
+        for (var address : new String[] {"/api/unknown", "/actuator/unknown"}) {
+            client.get().uri(address).exchange().expectStatus().isUnauthorized();
         }
     }
 }

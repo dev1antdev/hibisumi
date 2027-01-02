@@ -33,9 +33,8 @@ export JAVA_HOME="$(brew --prefix openjdk)/libexec/openjdk.jdk/Contents/Home"
 ./gradlew build               # compiles, tests on a real PostgreSQL, checks modules and tables (needs Docker)
 cd frontend && npm run build  # type check and build
 
-docker compose up --build --wait               # browser tests need the running app
 cd frontend && npx playwright install chromium # once
-npm run test:browser
+npm run test:browser         # starts its own app with an empty database and removes it afterwards
 ```
 
 CI runs all of this on every pull request.
@@ -98,11 +97,19 @@ Work outside a single module: decisions (DEC, HS-1), foundation (FND, HS-3), des
 2. Modules with screens start with a design review task. Do that first.
 3. Create the module's package with its migrations and tests.
 
+### API
+
+- Everything under `/api/` needs a signed-in person unless `SecurityConfig` names it as open.
+- `Principal.getName()` is the account ID. Read the name and the role from the database, because they can change during a session.
+- The status says what went wrong. For wrong input, `fields` maps each field to the text to show next to it. Put that text in the validation annotation. See `ApiErrors`.
+- Take the time from the `Clock` bean, so a test can set it. PostgreSQL creates IDs with `uuidv7()`.
+
 ## Frontend
 
 - Follow `docs/design-book.html`. Text on the page is British English.
 - Take every colour, size and timing from `tokens.css`. The design book has its own copy of these values, so change both together.
 - Styles go in CSS Modules next to the component. Load server data with TanStack Query.
+- Shared controls are in `frontend/src/ui`. Call the server through `api()` in `frontend/src/api.ts`, which adds the protection token and reads errors.
 - API addresses start with `/api/`. Every other address opens the frontend.
 
 ## Code comments

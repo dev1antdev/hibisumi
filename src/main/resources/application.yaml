@@ -4,6 +4,16 @@ spring:
     username: planner
     password: local-only
     hikari.connection-timeout: 5000
+  session:
+    timeout: 30d
+    jdbc:
+      table-name: identity_session
+      initialize-schema: never
   modulith.runtime.flyway-enabled: true
+
+server:
+  # The cookie outlives the session, so the server alone decides when a session ends.
+  servlet.session.cookie: { max-age: 400d, same-site: lax }
+  forward-headers-strategy: native
 
 management.health.diskspace.path: ${FILES_PATH:.}
