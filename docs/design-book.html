@@ -1,0 +1,319 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Design book</title>
+<style>
+/* Same values as tokens.css. Change both files together. */
+:root {
+  color-scheme: light;
+  --paper: #FBFAF6;
+  --ink: #282924;
+  --muted: #676961;
+  --line: #D8D8CD;
+  --accent: #873B32;
+  --wash: #F3EEE6;
+  --action: #466759;
+  --control: #84847B;
+  --danger: #B8112B;
+  --warning: #8A5A00;
+  --tag-olive: #7B8D2F; --tag-teal: #00869B; --tag-blue: #25519B;
+  --tag-violet: #897AD2; --tag-plum: #79306F; --tag-rose: #B65573;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #20211F;
+  --ink: #EEEAE2;
+  --muted: #BABBB1;
+  --line: #44453E;
+  --accent: #E8A995;
+  --wash: #30312B;
+  --action: #A4CABB;
+  --control: #93968E;
+  --danger: #FF7B7B;
+  --warning: #E6B84C;
+  --tag-olive: #748330; --tag-teal: #3DAFAF; --tag-blue: #1080C7;
+  --tag-violet: #968EF1; --tag-plum: #F29BE7; --tag-rose: #B75B7D;
+}
+:root {
+  --title: Georgia, Gelasio, "Times New Roman", serif;
+  --ui: system-ui, sans-serif;
+  --text-title: 2.5rem; --text-section: 1.5rem; --text-journal: 1.3125rem;
+  --text-ui: 1rem; --text-meta: .875rem;
+  --leading-title: 1.12; --leading-section: 1.2; --leading-journal: 1.55; --leading-ui: 1.58;
+  --tracking-title: -.03em; --tracking-section: -.01em;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px;
+  --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
+  --radius: 5px; --target: 44px; --icon: 20px;
+  --fast: 120ms; --enter: 180ms; --ease: cubic-bezier(.2,0,0,1);
+  --slide: 180ms; --loop: 1s; --shift: 5px; --press: .97;
+}
+@media (width < 720px) {
+  :root { --text-title: 2rem; --text-journal: 1.1875rem; }
+}
+/* Movement stops. Fades stay. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --slide: 0ms; --loop: 0s; --shift: 0px; --press: 1; }
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:calc(var(--target) + 2*var(--space-3) + 1px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--text-ui)/var(--leading-ui) var(--ui)}
+main,header,footer{width:min(100% - 2*var(--space-8),1040px);margin-inline:auto}
+header,footer,.row{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+header{padding-block:var(--space-3);background:var(--paper);border-bottom:1px solid var(--ink)}
+header .ghost{margin-right:calc(-1*var(--space-4))}
+/* em follows the reader's own text size, so large text on a phone gets its screen back */
+@media (width >= 22em){header{position:sticky;top:0;z-index:1}}
+@media (width < 24em){header small{display:none}}
+footer{padding-block:var(--space-6);border-top:1px solid var(--ink)}
+.push{margin-left:auto}
+
+h1,h2,.title,.mark{font:normal var(--text-section)/var(--leading-section) var(--title);letter-spacing:var(--tracking-section);margin:0;text-wrap:balance}
+/* 14vw only applies when enlarged text would push a long word off a phone */
+h1,.title,.name .mark{font-size:min(var(--text-title),14vw);line-height:var(--leading-title);letter-spacing:var(--tracking-title)}
+h1{font-size:clamp(44px,7vw,80px)}
+.title.section{font-size:var(--text-section);line-height:var(--leading-section);letter-spacing:var(--tracking-section)}
+h3,h4{font:500 var(--text-ui)/1.4 var(--ui);margin:var(--space-8) 0 var(--space-2)}
+h4{margin-top:var(--space-6)}
+h3:first-child{margin-top:0}
+p{margin:0 0 var(--space-4);max-width:52ch;text-wrap:pretty}
+b{font-weight:500}
+.reading{font:var(--text-journal)/var(--leading-journal) var(--title);max-width:46ch}
+small,.intro p,footer,.hint{font-size:var(--text-meta);color:var(--muted)}
+small{display:block;max-width:52ch}
+.num{font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-underline-offset:4px}
+.link{display:inline-flex;align-items:center;gap:var(--space-1);min-width:var(--target);min-height:var(--target)}
+nav.row{gap:0;margin-inline:calc(-1*var(--space-2))}
+nav .link{padding-inline:var(--space-2)}
+ul{list-style:none;margin:0;padding:0}
+
+.hero{padding:var(--space-12) 0}
+.hero h1{margin-bottom:var(--space-6)}
+section{padding:var(--space-12) 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 3fr;gap:var(--space-8)}
+section>*{min-width:0}
+.intro h2{margin-bottom:var(--space-2)}
+.bar{border-top:1px solid var(--line);padding:var(--space-3) 0}
+.bar:first-child{border-top:0;padding-top:0}
+.bar>p{margin-bottom:var(--space-1)}
+.bar .row{margin-bottom:var(--space-2)}
+.bar+p,.after{margin-top:var(--space-4)}
+.band{padding:var(--space-6);background:var(--wash);margin:var(--space-4) 0;border-radius:var(--radius)}
+
+button,select,input,textarea{font:500 var(--text-ui) var(--ui);color:inherit;background:var(--paper);border:1px solid var(--control);border-radius:var(--radius);min-height:var(--target);padding:var(--space-2) var(--space-4);max-width:100%}
+button{transition:transform var(--fast) var(--ease)}
+input,select,textarea{font-weight:400}
+textarea{line-height:var(--leading-ui);resize:vertical}
+::placeholder{color:var(--muted);opacity:1}
+button,select,input[type=radio],input[type=checkbox]{cursor:pointer}
+button:enabled:active{transform:scale(var(--press))}
+.day:active{background:var(--wash)}
+/* Its three labels differ in width, so the row would jump */
+#save{min-width:9rem}
+.primary,.destructive{--fill:var(--action);color:var(--paper);background:var(--fill);border-color:transparent}
+.destructive{--fill:var(--danger)}
+.ghost{border-color:transparent;color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+button[aria-disabled=true]{cursor:progress}
+button[aria-disabled=true]:enabled:active{transform:none}
+/* A tap leaves :hover on, so only real pointers get it */
+@media (hover:hover) and (pointer:fine){
+button:enabled:hover,.day:hover{background:var(--wash)}
+.primary:enabled:hover,.destructive:enabled:hover{background:color-mix(in oklab,var(--fill) 85%,var(--ink))}
+button[aria-disabled=true]:enabled:hover{background:var(--fill)}
+}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+label{display:grid;gap:var(--space-2);font-weight:500}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4)}
+.fields>*{grid-column:1/-1;min-width:0}
+.fields>.third{grid-column:auto}
+.fields :is(input,select,textarea){width:100%;min-width:0}
+[aria-invalid=true]{border-color:var(--danger)}
+.hint{display:flex;gap:var(--space-2);margin:var(--space-2) 0 0;max-width:52ch}
+.hint[data-state=failed]{color:var(--danger)}
+.switch{display:flex;align-items:center;min-height:var(--target)}
+.switch input{flex:none;appearance:none;min-height:24px;width:42px;margin:0;padding:2px;border-radius:12px}
+.switch input:before{display:block;content:'';width:18px;height:18px;background:var(--ink);border-radius:50%;transition:transform var(--slide) var(--ease)}
+.switch input:checked{background:var(--action)}
+.switch input:checked:before{transform:translateX(18px);background:var(--paper)}
+.check{display:flex;align-items:center;gap:var(--space-3);min-height:var(--target);font-weight:400;cursor:pointer}
+.check input,.name input{flex:none;width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:var(--action)}
+/* Only the line fades. A transition on a token colour would trail a theme change */
+.task{text-decoration-color:transparent;transition:text-decoration-color var(--fast)}
+.check:has(:checked) .task{color:var(--muted);text-decoration:line-through currentColor}
+
+/* The week and the open day */
+.day{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-4);align-items:center;min-height:var(--target);margin-inline:calc(-1*var(--space-2));padding:var(--space-3) var(--space-2);color:inherit;text-decoration:none}
+.day>:first-child{flex:0 0 8rem}
+.day>:nth-child(2){flex:0 1 13rem}
+.week li{border-top:1px solid var(--line)}
+.day [aria-current]{color:var(--accent)}
+.week{margin-top:var(--space-4);border-bottom:1px solid var(--line)}
+.plan{display:grid;grid-template-columns:max-content 1fr;column-gap:var(--space-4)}
+.plan>li,.plan .check{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;min-height:var(--target)}
+.tag{display:inline-flex;align-items:baseline;gap:var(--space-2);max-width:100%;padding:0 var(--space-2);border-radius:var(--radius);overflow-wrap:anywhere;background:color-mix(in oklab,var(--tag) 14%,var(--paper))}
+.tag:before{content:'';flex:none;width:12px;height:12px;border-radius:2px;background:var(--tag)}
+.plan .check{column-gap:var(--space-4)}
+.plan .tag{margin-left:var(--space-1)}
+#preview .link{margin-top:calc(-1*var(--space-3))}
+.set{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-2)}
+
+.names{margin:0 0 var(--space-6);padding:0;border:0;min-width:0}
+legend{padding:0;margin-bottom:var(--space-2);font-weight:500}
+.name{grid-template-columns:20px 14rem 1fr;gap:var(--space-1) var(--space-4);align-items:center;padding:var(--space-3) 0;border-top:1px solid var(--line);font-weight:400;cursor:pointer}
+
+.palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr));column-gap:var(--space-8)}
+.palette li{display:flex;flex-wrap:wrap;gap:var(--space-3);padding:var(--space-3) 0;border-top:1px solid var(--line)}
+.palette li>div{flex:1 1 8rem}
+.palette li>span{flex:0 0 4rem}
+.palette i{display:block;height:32px;border:1px solid var(--line);border-radius:var(--radius)}
+code{display:block;font-size:var(--text-meta);color:var(--muted)}
+
+/* 1.8 on the 24-unit grid draws 1.5 px at 20 px */
+.icon{flex:none;width:var(--icon);height:var(--icon);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-4);margin-bottom:var(--space-6)}
+.icons li{display:flex;align-items:center;gap:var(--space-2)}
+
+[data-state=saving]{--tone:var(--control)}
+[data-state=saved]{--tone:var(--action)}
+[data-state=warning]{--tone:var(--warning)}
+[data-state=failed]{--tone:var(--danger)}
+[data-state] .icon{color:var(--tone)}
+[data-state=idle] .icon{display:none}
+.status{display:flex;align-items:flex-start;gap:var(--space-2);border:1px solid var(--tone,transparent)}
+.status[data-state=saving] .icon{animation:turn var(--loop) linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
+.status .icon{margin-top:3px}
+.states{margin-bottom:var(--space-4)}
+.states li{display:grid;grid-template-columns:var(--icon) 9rem 1fr;gap:var(--space-2);align-items:center}
+.states small{max-width:none}
+
+.scale{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--space-4);margin-bottom:var(--space-4)}
+.scale li{display:grid;justify-items:center;gap:var(--space-2)}
+.scale i{width:var(--n);height:var(--n);background:var(--control)}
+.screens{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4)}
+.screens p{margin:0}
+.screen{display:flex;justify-content:center;gap:var(--space-1);width:calc(var(--w)*.14);height:112px;margin-bottom:var(--space-3);padding:var(--space-2) var(--space-1);border:1px solid var(--control);border-radius:var(--radius)}
+.screen i{flex:1;max-width:82px;background:var(--line);border-radius:2px}
+.screen i:only-child{max-width:none}
+.moves{margin-bottom:var(--space-4)}
+.moves li{display:flex;flex-wrap:wrap;gap:0 var(--space-4);padding:var(--space-2) 0;border-top:1px solid var(--line)}
+.moves b{flex:0 0 5rem}
+.moves span{flex:1 1 12rem;max-width:52ch}
+.pairs{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-4) var(--space-8)}
+.pairs h3{margin-top:0}
+
+dialog{border:1px solid var(--control);background:var(--paper);color:var(--ink);padding:var(--space-6);max-width:min(420px,90%);border-radius:var(--radius)}
+dialog h2{margin-bottom:var(--space-4)}
+dialog::backdrop{background:#12161070}
+/* Transitions, so a dialog can turn round halfway */
+dialog,dialog::backdrop{opacity:0;transition:opacity var(--fast) var(--ease),transform var(--fast) var(--ease),overlay var(--fast) allow-discrete,display var(--fast) allow-discrete}
+dialog{transform:translateY(var(--shift))}
+dialog[open],dialog[open]::backdrop{opacity:1;transform:none;transition-duration:var(--enter)}
+dialog:not([open]){pointer-events:none}
+.appear{transition:opacity var(--enter) var(--ease),transform var(--enter) var(--ease)}
+@starting-style{
+dialog[open],dialog[open]::backdrop,.appear{opacity:0}
+dialog[open],.appear{transform:translateY(var(--shift))}
+.appear.back{transform:translateY(calc(-1*var(--shift)))}
+}
+.fold{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows var(--slide) var(--ease),opacity var(--fast) var(--ease),visibility var(--fast)}
+.fold>div{min-height:0;overflow:hidden}
+.fold[data-open]{grid-template-rows:1fr;opacity:1;visibility:visible}
+/* Both states keep their place, so nothing below moves */
+.swap{display:grid}
+.swap>*{grid-area:1/1;transition:opacity var(--enter) var(--ease),transform var(--enter) var(--ease)}
+.swap>[data-off]{opacity:0;transform:translateY(var(--shift));visibility:hidden;transition:none}
+
+@media (width < 720px){
+main,header,footer{width:calc(100% - 2*var(--space-4))}
+.hero,section{padding:var(--space-8) 0}
+section{display:block}
+.intro{margin-bottom:var(--space-6)}
+.icons{grid-template-columns:repeat(2,1fr)}
+.pairs{grid-template-columns:1fr}
+.band{padding:var(--space-4)}
+/* Two lines, so a shorter message moves nothing */
+.status{min-height:calc(2lh + 2*var(--space-4) + 2px)}
+.states li{grid-template-columns:var(--icon) 1fr}
+.states small{grid-column:2}
+.fields>.third{grid-column:1/-1}
+.day>:nth-child(2){flex:1 1 8rem}
+.day .set{flex-basis:100%}
+.name{grid-template-columns:20px 1fr}
+.name small{grid-column:2}
+.screens{grid-template-columns:1fr}
+.screens li{display:grid;grid-template-columns:144px 1fr;gap:var(--space-4);align-items:center}
+.screen{width:calc(var(--w)*.1);height:88px;margin:0}
+.screen i{max-width:58px}
+}
+</style>
+<!-- Icons: Lucide 1.97.0, ISC License, Copyright (c) 2026 Lucide Icons and Contributors, https://lucide.dev/license -->
+<svg style="display:none"><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></symbol><symbol id="i-notebook-pen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /><path d="M2 6h4" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" /><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" /><path d="m7 22-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M14 22v-1a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v1" /><path d="M22 16v-1a3 3 0 0 0-3-3h-4" /><circle cx="16" cy="5" r="3" /><circle cx="8" cy="11" r="3" /></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-circle-dashed" viewBox="0 0 24 24"><path d="M10.1 2.182a10 10 0 0 1 3.8 0" /><path d="M13.9 21.818a10 10 0 0 1-3.8 0" /><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" /><path d="M2.182 13.9a10 10 0 0 1 0-3.8" /><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" /><path d="M21.818 10.1a10 10 0 0 1 0 3.8" /><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" /><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></symbol><symbol id="i-circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="8" y2="12" /><line x1="12" x2="12.01" y1="16" y2="16" /></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></symbol></svg>
+<header><div class=mark id=brand>Daybinding</div><small>Design book</small><button class="push ghost" id=theme>Dark theme</button></header>
+<main><div class=hero><h1>Paper, ink & time.</h1><p class=reading>Shared rules for a private planner and journal: colour, type, controls, motion and layout.</p><nav class=row aria-label=Sections><a class=link href="#week">Week and day</a><a class=link href="#identity">Identity</a><a class=link href="#colour">Colour</a><a class=link href="#type">Type</a><a class=link href="#icons">Icons</a><a class=link href="#actions">Actions</a><a class=link href="#inputs">Inputs</a><a class=link href="#layout">Layout</a><a class=link href="#behaviour">Behaviour</a></nav></div>
+<section id=week><div class=intro><h2>Week and day</h2><p>Select a day to open it. The plans are samples, and each module decides its own layout.</p></div><div><div id=preview></div>
+<h3>Motion</h3><p>Open the selected date in place. Keep the date in the URL. Back restores the week, scroll position and keyboard focus.</p><ul class=moves><li><b>Press</b><span>A button shrinks to 97% in 120 ms.</span></li><li><b>Enter</b><span>New content fades in over 180 ms and moves at most 5 px. A day comes from below, the week from above.</span></li><li><b>Leave</b><span>A dialog fades out faster, in 120 ms. Other content leaves at once.</span></li><li><b>Slide</b><span>Switches and expanding text take 180 ms.</span></li><li><b>Repeat</b><span>Only the saving icon repeats. It turns once a second while a save is running.</span></li><li><b>Still</b><span>Theme changes, focus, errors, hover highlights, scrolling and page load never animate.</span></li></ul><p>Follow the device setting for reduced motion. Movement stops and the fades stay.</p><label class=switch><input id=reduce type=checkbox role=switch>Preview reduced motion</label></div></section>
+<section id=identity><div class=intro><h2>Identity</h2><p>Choose a name to see it in the header.</p></div><div><fieldset class=names id=names><legend>Working names</legend><label class=name><input type=radio name=name value=Daybinding checked><span class=mark>Daybinding</span><small>day · bind · ing<br>Bind a week of plans and memories into one book.</small></label><label class=name><input type=radio name=name value=Dayquire><span class=mark>Dayquire</span><small>day · quire<br>A set of pages for each day.</small></label><label class=name><input type=radio name=name value=Marginwell><span class=mark>Marginwell</span><small>mar · gin · well<br>Room in the margins for the rest of life.</small></label></fieldset><p>Keep the wordmark in text until a name is confirmed. Don’t use illustrations, background textures or decorative icons.</p></div></section>
+<section id=colour><div class=intro><h2>Colour</h2><p>Each row shows the light theme first, then the dark theme.</p></div><div><ul class=palette><li><div><b>Paper</b><small>Main canvas and text on solid buttons</small></div><span><i style="background:#FBFAF6"></i><code>#FBFAF6</code></span><span><i style="background:#20211F"></i><code>#20211F</code></span></li><li><div><b>Ink</b><small>Headings and body text</small></div><span><i style="background:#282924"></i><code>#282924</code></span><span><i style="background:#EEEAE2"></i><code>#EEEAE2</code></span></li><li><div><b>Muted</b><small>Secondary text and dates</small></div><span><i style="background:#676961"></i><code>#676961</code></span><span><i style="background:#BABBB1"></i><code>#BABBB1</code></span></li><li><div><b>Line</b><small>Decorative dividers</small></div><span><i style="background:#D8D8CD"></i><code>#D8D8CD</code></span><span><i style="background:#44453E"></i><code>#44453E</code></span></li><li><div><b>Accent</b><small>Current selection, links and focus</small></div><span><i style="background:#873B32"></i><code>#873B32</code></span><span><i style="background:#E8A995"></i><code>#E8A995</code></span></li><li><div><b>Wash</b><small>Quiet background for selection and messages</small></div><span><i style="background:#F3EEE6"></i><code>#F3EEE6</code></span><span><i style="background:#30312B"></i><code>#30312B</code></span></li><li><div><b>Action</b><small>Primary action and confirmed state</small></div><span><i style="background:#466759"></i><code>#466759</code></span><span><i style="background:#A4CABB"></i><code>#A4CABB</code></span></li><li><div><b>Control</b><small>Input and button outlines</small></div><span><i style="background:#84847B"></i><code>#84847B</code></span><span><i style="background:#93968E"></i><code>#93968E</code></span></li><li><div><b>Danger</b><small>Errors and destructive actions</small></div><span><i style="background:#B8112B"></i><code>#B8112B</code></span><span><i style="background:#FF7B7B"></i><code>#FF7B7B</code></span></li><li><div><b>Warning</b><small>Attention that does not block work</small></div><span><i style="background:#8A5A00"></i><code>#8A5A00</code></span><span><i style="background:#E6B84C"></i><code>#E6B84C</code></span></li></ul><p class=after>Line is for decorative dividers only. Outline controls with Control, which stands out more.</p>
+<h3>Status</h3><ul class=states><li class=bar data-state=saved><svg class=icon aria-hidden=true><use href="#i-check"></use></svg><b>Saved</b><small>The change is confirmed.</small></li><li class=bar data-state=saving><svg class=icon aria-hidden=true><use href="#i-circle-dashed"></use></svg><b>Saving…</b><small>Work is in progress.</small></li><li class=bar data-state=warning><svg class=icon aria-hidden=true><use href="#i-triangle-alert"></use></svg><b>Needs attention</b><small>Overlaps, missing rates, stale prices, offline drafts. Work can continue.</small></li><li class=bar data-state=failed><svg class=icon aria-hidden=true><use href="#i-circle-alert"></use></svg><b>Not saved</b><small>Something failed. Say what is safe and what to do next.</small></li></ul><p>Use an icon and a written label with every status colour.</p>
+<h3>Contexts and calendars</h3><ul class=palette><li><div><span class=tag style="--tag:var(--tag-olive)">Olive</span></div><span><i style="background:#7B8D2F"></i><code>#7B8D2F</code></span><span><i style="background:#748330"></i><code>#748330</code></span></li><li><div><span class=tag style="--tag:var(--tag-teal)">Teal</span></div><span><i style="background:#00869B"></i><code>#00869B</code></span><span><i style="background:#3DAFAF"></i><code>#3DAFAF</code></span></li><li><div><span class=tag style="--tag:var(--tag-blue)">Blue</span></div><span><i style="background:#25519B"></i><code>#25519B</code></span><span><i style="background:#1080C7"></i><code>#1080C7</code></span></li><li><div><span class=tag style="--tag:var(--tag-violet)">Violet</span></div><span><i style="background:#897AD2"></i><code>#897AD2</code></span><span><i style="background:#968EF1"></i><code>#968EF1</code></span></li><li><div><span class=tag style="--tag:var(--tag-plum)">Plum</span></div><span><i style="background:#79306F"></i><code>#79306F</code></span><span><i style="background:#F29BE7"></i><code>#F29BE7</code></span></li><li><div><span class=tag style="--tag:var(--tag-rose)">Rose</span></div><span><i style="background:#B65573"></i><code>#B65573</code></span><span><i style="background:#B75B7D"></i><code>#B75B7D</code></span></li></ul><p class=after>Contexts and calendars share these six colours. Always show the name beside the colour. Red, amber and green stay reserved for status. After six, colours repeat and the name tells them apart.</p><p>Let long names wrap. The colour square keeps its size.</p></div></section>
+<section id=type><div class=intro><h2>Type</h2><p>Georgia & system UI<br>Regular serif, medium labels</p></div><div><div class=bar><p class=title>Wednesday, 13 January</p><small>Product title · Georgia, 40 px, or 32 px below 720 px<br>Line height 1.12, tracking −0.03 em</small></div><div class=bar><p class="title section">Plans for the day</p><small>Section title · Georgia, 24 px<br>Line height 1.2, tracking −0.01 em</small></div><div class=bar><p class=reading>At the edge of the water the wind dropped. We stayed a little longer than planned.</p><small>Journal · Georgia, 21 px, or 19 px below 720 px<br>Line height 1.55, normal tracking</small></div><div class=bar><div class="row num">Team review <span class=push>09:30 – 10:15</span></div><div class="row num">Monthly balance <span class=push>12,450.00 PLN</span></div><small>Interface · System UI, 16 px, medium for labels<br>Line height 1.58, normal tracking</small></div><div class=bar><small>Edited yesterday at 18:20</small><small>Metadata · System UI, 14 px<br>Line height 1.58, normal tracking</small></div><p>Set time and money in the interface face with tabular numerals. Georgia’s figures vary in height.</p><p>Cap product titles at 14% of the screen width. Long words then fit on a phone when someone enlarges the text.</p><p>Georgia is missing on Android and most Linux systems. Ship Gelasio with the app as the fallback, because its widths match. Reserve the oversized cover type for this book.</p></div></section>
+<section id=icons><div class=intro><h2>Icons</h2><p>Lucide<br>20 px, 1.5 px stroke</p></div><div><ul class=icons><li><svg class=icon aria-hidden=true><use href="#i-calendar"></use></svg>Calendar</li><li><svg class=icon aria-hidden=true><use href="#i-notebook-pen"></use></svg>Journal</li><li><svg class=icon aria-hidden=true><use href="#i-repeat"></use></svg>Repeats</li><li><svg class=icon aria-hidden=true><use href="#i-users"></use></svg>Shared</li><li><svg class=icon aria-hidden=true><use href="#i-lock"></use></svg>Private</li><li><svg class=icon aria-hidden=true><use href="#i-search"></use></svg>Search</li><li><svg class=icon aria-hidden=true><use href="#i-plus"></use></svg>Add</li><li><svg class=icon aria-hidden=true><use href="#i-x"></use></svg>Close</li></ul><p>Use an icon when it helps someone find an action or read a status. Keep a visible label beside it. Only Close and Search may stand alone, with an accessible name.</p><p>Draw icons in the text or status colour. Give icon buttons a 44 px target. Don’t use emoji or text symbols as icons.</p></div></section>
+<section id=actions><div class=intro><h2>Actions</h2><p>One primary action per decision. Tab through the controls to inspect focus.</p></div><div><div class=row><button class=primary id=save>Save changes</button><button id=reset>Reset preview</button><button class=ghost id=advice>Show naming advice</button><button disabled>Unavailable</button></div><div id=message role=status class="band status" data-state=idle><svg class=icon aria-hidden=true><use id=messageIcon href="#i-check"></use></svg><span id=messageText>Try Save changes to preview the saving, saved and failed states.</span></div><div class=fold id=more><div><p>Use a verb and an object when the result could be ambiguous. A text action can disclose extra information without leaving the page.</p></div></div><label class=switch><input id=fail type=checkbox role=switch>Make the next save fail</label>
+<h3>Deleting</h3><div class=swap><div class="row bar" id=plan><span class=num>14:00</span><span>Dentist</span><span class=tag style="--tag:var(--tag-olive)">Health</span><button class="destructive push" id=remove>Delete plan</button></div><div class="row bar" id=noPlan data-off>No plans for this day.</div></div><p>Name the item in the dialog and say what will happen to it.</p></div></section>
+<section id=inputs><div class=intro><h2>Inputs</h2><p>Persistent labels, plain language and an error next to its field.</p></div><div><form id=demo class=fields novalidate><div><label>Plan name<input id=field aria-describedby=hint placeholder="For example, Team review" required></label><p id=hint class=hint role=status data-state=idle><svg class=icon aria-hidden=true><use href="#i-circle-alert"></use></svg><span id=hintText>Leave this empty and select Check plan to see an error.</span></p></div><label class=third>Date<input type=date value=2027-01-13></label><label class=third>Starts<input type=time value=09:30></label><label class=third>Context<select><option>Work<option>Family<option>Health<option>Home</select></label><label>Note<textarea rows=3></textarea></label><div class=row><button>Check plan</button></div></form><p class=after>Use the browser’s own date, time and list controls. They already work with a keyboard, touch and screen readers.</p>
+<h3>Tasks and settings</h3><label class=check><input type=checkbox><span class=task>Renew the bike insurance</span></label><label class=check><input type=checkbox checked><span class=task>Pay the electricity bill</span></label><label class=switch><input type=checkbox role=switch checked>Show summaries in the week</label><p class=after>Use a checkbox for a task. A done task gets a tick and a line through its name. Use a switch for a setting that applies at once.</p></div></section>
+<section id=layout><div class=intro><h2>Layout</h2><p>Limits that every module shares.</p></div><div><h3>Spacing</h3><ul class=scale><li><i style="--n:4px"></i><small>4 px</small></li><li><i style="--n:8px"></i><small>8 px</small></li><li><i style="--n:12px"></i><small>12 px</small></li><li><i style="--n:16px"></i><small>16 px</small></li><li><i style="--n:24px"></i><small>24 px</small></li><li><i style="--n:32px"></i><small>32 px</small></li><li><i style="--n:48px"></i><small>48 px</small></li></ul><p>Use only these steps. Default to 5 px corners, 1 px separators and 44 px controls.</p>
+<h3>Screen widths</h3><ul class=screens><li><div class=screen style="--w:390px" aria-hidden=true><i></i></div><div><b>Below 720 px</b><p>One reading column with 16 px gutters.</p></div></li><li><div class=screen style="--w:900px" aria-hidden=true><i></i></div><div><b>720 to 1079 px</b><p>Content fills the width, with 32 px gutters.</p></div></li><li><div class=screen style="--w:1440px" aria-hidden=true><i></i><i></i></div><div><b>1080 px and up</b><p>Two facing columns are allowed, up to 1200 px in total.</p></div></li></ul><p class=after>Keep the writing column near 65 characters and other text under 75. Long tables may scroll inside their own region.</p></div></section>
+<section id=behaviour><div class=intro><h2>Behaviour</h2><p>Rules that every module follows.</p></div><div class=pairs><div><h3>Spaces</h3><p>Keep the active space visible. Name the destination when writing to a shared space.</p></div><div><h3>Drafts and saving</h3><p>Preserve drafts on error. Make saving, saved and failed changes easy to tell apart.</p></div><div><h3>Drag and drop</h3><p>Offer a keyboard alternative wherever something can be dragged.</p></div><div><h3>Module reviews</h3><p>Each module owns its content order, commands and page composition. Cover empty, offline, loading, read-only and error states in its review.</p></div></div></section></main>
+<footer>Design book, edition 01 · All actions are local simulations.<a class="push link" href="#top">Back to top <svg class=icon aria-hidden=true><use href="#i-arrow-up"></use></svg></a></footer>
+<dialog id=confirmBox aria-labelledby=heading aria-describedby=consequence><h2 id=heading>Delete “Dentist”?</h2><p id=consequence>It will be removed from Thursday, 21&nbsp;January. In this book, Reset preview brings it back.</p><form method=dialog class=row><button value=cancel autofocus>Cancel</button><button class=destructive value=remove>Delete plan</button></form></dialog>
+<script>
+const $=id=>document.getElementById(id),root=document.documentElement;
+$('theme').onclick=()=>{let dark=root.dataset.theme!=='dark';root.dataset.theme=dark?'dark':'light';$('theme').textContent=dark?'Light theme':'Dark theme'}
+$('names').onchange=e=>$('brand').textContent=e.target.value;
+
+// Week and day. A plan without a time is a task.
+const contexts={Work:'teal',Family:'rose',Health:'olive',Home:'blue'},TODAY=13,WEEK='#2027-W02',DAY='#2027-01-';
+const days={
+11:{name:'Monday',plans:[{at:'09:00',what:'Weekly planning',in:'Work'},{what:'Order a birthday present',in:'Family'}]},
+12:{name:'Tuesday',plans:[{at:'18:30',what:'Swimming',in:'Health'}]},
+13:{name:'Wednesday',plans:[{at:'09:30',what:'Team review',in:'Work'},{at:'18:00',what:'Cycle along the coast',in:'Health'},{what:'Renew the bike insurance',in:'Home'}],entry:'At the edge of the water the wind dropped. We stayed a little longer than planned.'},
+14:{name:'Thursday',plans:[{at:'13:00',what:'Lunch with Grandma',in:'Family'}],entry:'Soup, then two hours with the old photographs.'},
+15:{name:'Friday',plans:[{at:'10:00',what:'Budget call',in:'Work'},{what:'Pay the electricity bill',in:'Home',done:true}]},
+16:{name:'Saturday',plans:[]},
+17:{name:'Sunday',plans:[{at:'11:00',what:'Long ride north',in:'Health'}]}};
+const tag=name=>`<span class=tag style="--tag:var(--tag-${contexts[name]})">${name}</span>`;
+const count=d=>[d.plans.length?d.plans.length+(d.plans.length>1?' plans':' plan'):'No plans',d.entry&&'1 entry'].filter(Boolean).join(' · ');
+const weekView=()=>`<h3 class=title>11 – 17&nbsp;January</h3><ul class="week num">${Object.entries(days).map(([n,d])=>`<li><a class=day href="${DAY+n}"><span><b>${d.name}</b> ${n}</span><span>${n==TODAY?'<span aria-current=date>Today</span> · ':''}${count(d)}</span><span class=set>${[...new Set(d.plans.map(p=>p.in))].map(tag).join('')}</span></a></li>`).join('')}</ul>`;
+const dayView=n=>{const d=days[n];return `<a class=link href="${WEEK}">Back to week</a><h3 class=title id=dayTitle tabindex=-1>${d.name}, ${n} January</h3><h4>Plans</h4>${d.plans.length?`<ul class="plan num">${d.plans.map((p,i)=>p.at?`<li><span>${p.at}</span><span>${p.what} ${tag(p.in)}</span></li>`:`<li><label class=check><input type=checkbox data-plan=${i}${p.done?' checked':''}><span><span class=task>${p.what}</span> ${tag(p.in)}</span></label></li>`).join('')}</ul>`:'<p>No plans for this day.</p>'}<h4>Journal</h4><p${d.entry?' class=reading':''}>${d.entry||'No entry for this day.'}</p>`};
+let open=0,weekScroll;
+function paint(first){
+  const from=open;open=days[location.hash.replace(DAY,'')]&&location.hash.startsWith(DAY)?+location.hash.replace(DAY,''):0;
+  if(!first&&open===from)return;
+  if(!first&&!from)weekScroll=scrollY;
+  $('preview').innerHTML=`<div class="${first?'':open?'appear':'appear back'}">${open?dayView(open):weekView()}</div>`;
+  if(first)return;
+  if(open)return $('dayTitle').focus();
+  if(weekScroll>=0)scrollTo(0,weekScroll);
+  $('preview').querySelector(`[href="${DAY+from}"]`).focus({preventScroll:weekScroll>=0});
+}
+paint(true);
+addEventListener('hashchange',()=>{if(!location.hash||location.hash.startsWith('#2027'))paint()});
+$('preview').onchange=e=>{days[open].plans[e.target.dataset.plan].done=e.target.checked}
+$('reduce').onchange=e=>Object.entries({'--slide':'0ms','--loop':'0s','--shift':'0px','--press':'1'}).forEach(([k,v])=>root.style.setProperty(k,e.target.checked?v:''))
+
+const stateIcons={saving:'circle-dashed',saved:'check',failed:'circle-alert'};
+function report(state,text){$('message').dataset.state=state;if(stateIcons[state])$('messageIcon').setAttribute('href','#i-'+stateIcons[state]);$('messageText').textContent=text}
+let timer;function clearDemo(){clearTimeout(timer);$('save').removeAttribute('aria-disabled');$('save').textContent='Save changes'}
+$('save').onclick=()=>{if($('save').hasAttribute('aria-disabled'))return;$('save').setAttribute('aria-disabled','true');$('save').textContent='Saving…';report('saving','Saving changes…');timer=setTimeout(()=>{clearDemo();if(!$('fail').checked)return report('saved','Saved in this preview.');$('fail').checked=false;$('save').textContent='Retry save';report('failed','Not saved. Your changes are still on this page. Select Retry save.')},850)}
+function showPlan(on){$('plan').toggleAttribute('data-off',!on);$('noPlan').toggleAttribute('data-off',on)}
+$('reset').onclick=()=>{clearDemo();showPlan(true);report('idle','Preview reset.')}
+$('advice').onclick=()=>{$('advice').textContent=($('more').toggleAttribute('data-open')?'Hide':'Show')+' naming advice'}
+$('remove').onclick=()=>{$('confirmBox').returnValue='';$('confirmBox').showModal()}
+$('confirmBox').onclose=()=>{if($('confirmBox').returnValue!=='remove')return;clearDemo();showPlan(false);report('saved','Deleted “Dentist”. Select Reset preview to bring it back.');$('reset').focus()}
+
+function hint(state,text){$('hint').dataset.state=state;$('hintText').textContent=text;$('field').setAttribute('aria-invalid',String(state==='failed'))}
+$('demo').onsubmit=e=>{e.preventDefault();if($('field').value.trim())return hint('idle','Plan checked. Nothing is saved in this preview.');hint('failed','Enter a plan name.');$('field').focus()}
+$('field').oninput=()=>{if($('field').value.trim()&&$('hint').dataset.state==='failed')hint('idle','Select Check plan to continue.')}
+</script></html>

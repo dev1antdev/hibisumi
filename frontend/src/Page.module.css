@@ -1,0 +1,8 @@
+.page {
+  max-width: 65ch;
+  padding: var(--space-8) var(--space-4);
+}
+
+@media (width >= 720px) {
+  .page { padding-inline: var(--space-8); }
+}

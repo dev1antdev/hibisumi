@@ -1,0 +1,50 @@
+:root {
+  color-scheme: light;
+  --paper: #FBFAF6;
+  --ink: #282924;
+  --muted: #676961;
+  --line: #D8D8CD;
+  --accent: #873B32;
+  --wash: #F3EEE6;
+  --action: #466759;
+  --control: #84847B;
+  --danger: #B8112B;
+  --warning: #8A5A00;
+  --tag-olive: #7B8D2F; --tag-teal: #00869B; --tag-blue: #25519B;
+  --tag-violet: #897AD2; --tag-plum: #79306F; --tag-rose: #B65573;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #20211F;
+  --ink: #EEEAE2;
+  --muted: #BABBB1;
+  --line: #44453E;
+  --accent: #E8A995;
+  --wash: #30312B;
+  --action: #A4CABB;
+  --control: #93968E;
+  --danger: #FF7B7B;
+  --warning: #E6B84C;
+  --tag-olive: #748330; --tag-teal: #3DAFAF; --tag-blue: #1080C7;
+  --tag-violet: #968EF1; --tag-plum: #F29BE7; --tag-rose: #B75B7D;
+}
+:root {
+  --title: Georgia, Gelasio, "Times New Roman", serif;
+  --ui: system-ui, sans-serif;
+  --text-title: 2.5rem; --text-section: 1.5rem; --text-journal: 1.3125rem;
+  --text-ui: 1rem; --text-meta: .875rem;
+  --leading-title: 1.12; --leading-section: 1.2; --leading-journal: 1.55; --leading-ui: 1.58;
+  --tracking-title: -.03em; --tracking-section: -.01em;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px;
+  --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
+  --radius: 5px; --target: 44px; --icon: 20px;
+  --fast: 120ms; --enter: 180ms; --ease: cubic-bezier(.2,0,0,1);
+  --slide: 180ms; --loop: 1s; --shift: 5px; --press: .97;
+}
+@media (width < 720px) {
+  :root { --text-title: 2rem; --text-journal: 1.1875rem; }
+}
+/* Movement stops. Fades stay. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --slide: 0ms; --loop: 0s; --shift: 0px; --press: 1; }
+}
